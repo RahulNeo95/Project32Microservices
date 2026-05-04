@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  accounts_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: accounts_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  blog_db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: blog_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+
+  accounts_service:
+    build: ./accounts_service
+    command: sh -c "python manage.py makemigrations && python manage.py migrate && python manage.py runserver 0.0.0.0:8001"
+    volumes:
+      - ./accounts_service:/app
+    ports:
+      - "8001:8001"
+    depends_on:
+      - accounts_db
+
+  blog_service:
+    build: ./blog_service
+    command: sh -c "python manage.py makemigrations && python manage.py migrate && python manage.py runserver 0.0.0.0:8002"
+    volumes:
+      - ./blog_service:/app
+    ports:
+      - "8002:8002"
+    depends_on:
+      - blog_db
+
+  frontend_service:
+    build: ./frontend_service
+    command: sh -c "python manage.py makemigrations && python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./frontend_service:/app
+    ports:
+      - "8000:8000"
