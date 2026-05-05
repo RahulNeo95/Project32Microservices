@@ -2,8 +2,8 @@ import requests
 from django.shortcuts import render, redirect
 from django.contrib import messages
 
-ACCOUNTS_API = "http://accounts_service:8001/api/accounts"
-BLOG_API = "http://blog_service:8002/api/posts/"
+ACCOUNTS_API = "http://accounts-service:8001/api/accounts"
+BLOG_API = "http://blog-service:8002/api/posts/"
 
 def get_headers(request):
     token = request.COOKIES.get('access_token')

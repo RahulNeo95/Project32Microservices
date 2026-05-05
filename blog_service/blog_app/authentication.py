@@ -18,7 +18,7 @@ class RemoteJWTAuthentication(BaseAuthentication):
         # Call accounts_service to validate token
         try:
             response = requests.get(
-                'http://accounts_service:8001/api/accounts/validate/',
+                'http://accounts-service:8001/api/accounts/validate/',
                 headers={'Authorization': auth_header},
                 timeout=5
             )

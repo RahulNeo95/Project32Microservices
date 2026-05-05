@@ -28,6 +28,10 @@ services:
       - "8001:8001"
     depends_on:
       - accounts_db
+    networks:
+      default:
+        aliases:
+          - accounts-service
 
   blog_service:
     build: ./blog_service
@@ -38,6 +42,10 @@ services:
       - "8002:8002"
     depends_on:
       - blog_db
+    networks:
+      default:
+        aliases:
+          - blog-service
 
   frontend_service:
     build: ./frontend_service
